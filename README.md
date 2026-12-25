@@ -1,17 +1,25 @@
-# Truck platoon emergency-gap allocation
+# Information and clearance for decentralized braking
 
-## [Model reproducibility package v1.3.0](https://github.com/lanston12/truck-platoon-reproducibility/releases/tag/v1.3.0)
+Offline reproduction package for the six-vehicle study. This branch is independent of the material on the default branch.
 
-[Download the model package (ZIP)](https://github.com/lanston12/truck-platoon-reproducibility/releases/download/v1.3.0/RESS_MINIMAL_REPRODUCIBILITY.zip) · [SHA-256 file](https://github.com/lanston12/truck-platoon-reproducibility/releases/download/v1.3.0/RESS_MINIMAL_REPRODUCIBILITY.zip.sha256)
+**[Download the simulation package (ZIP)](https://github.com/lanston12/truck-platoon-reproducibility/raw/refs/heads/tcyb-m4/TCYB_M4_Simulation.zip)** · [SHA-256 checksum](SHA256SUMS.txt)
 
-The ZIP contains the numerical examples, model inputs, reference results, MATLAB programs and Python checks for emergency-gap allocation in heterogeneous truck platoons. Extract `RESS_MINIMAL_REPRODUCIBILITY.zip` and follow `README.md` and `REPRODUCE.md` in the extracted directory. The separate hardware-in-the-loop extension and raw hardware records are outside the scope of this release.
+## Run
 
-GitHub's automatically generated source archives contain only the repository documentation. Use the named ZIP above for the model files.
+Extract the ZIP and open a terminal in the directory containing reproduce.py. Use Python 3.12 in a fresh environment.
 
-**SHA-256**
+    python -m pip install -r requirements.txt
+    python -B reproduce.py
 
-```text
-1c4408b5351c07c587a73850fc49dba478c23b0d90f4094b9de8a9fd395b7308  RESS_MINIMAL_REPRODUCIBILITY.zip
-```
+To check the inputs alone, run `python -B reproduce.py --verify-only`. The full run normally takes several minutes and ends with PASS. The README inside the package maps each test to its outputs.
 
-The version 1.3.0 archive is preserved byte for byte. Earlier access notices inside it refer to its original distribution. This copy is publicly downloadable without signing in. No open-source licence is granted.
+## Coverage
+
+- Local selection checked against direct search over three binary agents.
+- Joint clearance and communication design checked by enumeration across 720 orders and seven budgets.
+- Travel envelopes, measurement schedules, and transfer across response sets.
+- Offline comparison of heterogeneous delays, reverse reports, scenario indicators, and simulated link errors.
+
+The delay analysis reuses archived numerical outputs. No commercial simulator or controller board is needed. This package excludes hardware-in-the-loop results and the manuscript. It does not include native vehicle models or proprietary executables.
+
+See the input notes inside the archive for credits and terms. MAN TruckScenes extracts and adaptations are credited to MAN Truck & Bus SE under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Third-party terms remain in effect.
