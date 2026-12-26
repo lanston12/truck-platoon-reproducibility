@@ -1,17 +1,36 @@
-# Truck platoon emergency-gap allocation
+# Sparse NACK Feedback for Relay Selection in Vehicle Platoons
 
-## [Model reproducibility package v1.3.0](https://github.com/lanston12/truck-platoon-reproducibility/releases/tag/v1.3.0)
+[Download the complete replication package](https://github.com/lanston12/truck-platoon-reproducibility/raw/refs/heads/twc-sparse-nack/TWC_Platoon_Reproduction.zip) · [SHA-256 checksum](./TWC_Platoon_Reproduction.zip.sha256)
 
-[Download the model package (ZIP)](https://github.com/lanston12/truck-platoon-reproducibility/releases/download/v1.3.0/RESS_MINIMAL_REPRODUCIBILITY.zip) · [SHA-256 file](https://github.com/lanston12/truck-platoon-reproducibility/releases/download/v1.3.0/RESS_MINIMAL_REPRODUCIBILITY.zip.sha256)
+The named ZIP contains all 48 files, including source code, derived traffic spacings, seven CSV tables, twelve numerical logs and a file manifest. Extract it before running the commands below. The manuscript and author information are outside this package.
 
-The ZIP contains the numerical examples, model inputs, reference results, MATLAB programs and Python checks for emergency-gap allocation in heterogeneous truck platoons. Extract `RESS_MINIMAL_REPRODUCIBILITY.zip` and follow `README.md` and `REPRODUCE.md` in the extracted directory. The separate hardware-in-the-loop extension and raw hardware records are outside the scope of this release.
+This archive reproduces the finite code searches, noncoherent feedback calculations and groupcast simulations for a leader and a string of followers. The principal four-tone design is C4. A shared decision can identify an eligible relay even when it cannot identify every missing receiver.
 
-GitHub's automatically generated source archives contain only the repository documentation. Use the named ZIP above for the model files.
+## Run from the root of the extracted archive
 
-**SHA-256**
+Use Python 3.12 on Linux or WSL. The simulation and search builds also need a C++17 compiler with OpenMP support. Install the pinned packages in a clean environment.
 
-```text
-1c4408b5351c07c587a73850fc49dba478c23b0d90f4094b9de8a9fd395b7308  RESS_MINIMAL_REPRODUCIBILITY.zip
+```sh
+python3 -m pip install -r requirements.txt
+python3 reproduce/run.py --check
+python3 reproduce/run.py --figures
 ```
 
-The version 1.3.0 archive is preserved byte for byte. Earlier access notices inside it refer to its original distribution. This copy is publicly downloadable without signing in. No open-source licence is granted.
+The first check verifies finite constructions and diagnostics. The second command regenerates the five vector PDFs in `figures/` from the codebook and archived numerical data, including a check of the two compatible loss patterns and their common relay in Fig. 1.
+
+## Recalculate
+
+Run `python3 reproduce/run.py` to calibrate the assignments, simulate the wireless channels, regenerate the plots and check the seven CSV tables. Use `python3 reproduce/run.py --full` to include the longer minimum-bin searches. Unresolved searches retain that label. The two commands are alternatives.
+
+The files under `reproduce/reference/` contain numerical tables and console outputs. New simulation tables go to `reproduce/`. The comparison in `verify.py` uses relative tolerance 1e-8 and absolute tolerance 1e-15 for numeric fields. Small library-dependent changes in random draws or a tied decision can affect an entire row.
+
+See `reproduce/README.md` inside the archive for the source map, model variants and traffic-data provenance. The included spacing arrays support offline execution. NGSIM provides traffic geometry only. All packet outcomes are simulated.
+
+
+## Verify the download
+
+The SHA-256 digest of `TWC_Platoon_Reproduction.zip` is
+
+```text
+0318c223b0a426de85bf23a30f25de45c3b841aec102ca251c03b5cf2a35af08
+```
